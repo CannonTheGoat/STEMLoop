@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Login and Registration Page</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <link rel="stylesheet" href="style.css"/>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <link rel="stylesheet" href="login.css">
+        <style>
+            .job-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+            }
+            .search-box {
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            }
+            .hero-bg {
+                background: linear-gradient(to right, #2563eb, #3b82f6);
+            }
+            .feature-icon {
+                width: 60px;
+                height: 60px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                border-radius: 12px;
+                margin-bottom: 1rem;
+            }
+            .stats-bg {
+                background: linear-gradient(to right, #1e40af, #2563eb);
+            }
+            .mobile-menu {
+                transform: translateX(100%);
+                transition: transform 0.3s ease-in-out;
+            }
+            .mobile-menu.active {
+                transform: translateX(0);
+            }
+        </style>
+    </head>
+    <body>
+        <header class="bg-white shadow-sm">
+            <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fas fa-briefcase text-blue-600 text-2xl"></i>
+                    <span class="text-xl font-bold text-blue-600">STEM Loop</span>
+                </div>
+                
+                <nav class="hidden md:flex space-x-6">
+                    <a href="#" class="text-gray-700 hover:text-blue-600 font-medium">Find Jobs</a>
+                    <a href="#" class="text-gray-700 hover:text-blue-600 font-medium">Companies</a>
+                    <a href="#" class="text-gray-700 hover:text-blue-600 font-medium">Salaries</a>
+                    <a href="#" class="text-gray-700 hover:text-blue-600 font-medium">Reviews</a>
+                </nav>
+                
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="#" id="open-login" class="text-gray-700 hover:text-blue-600">Sign In</a>
+                    <a href="#" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md">Post a Job</a>
+                </div>
+                
+                <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="mobile-menu fixed inset-y-0 right-0 w-64 bg-white shadow-lg z-50 p-4">
+                <div class="flex justify-end mb-6">
+                    <button id="close-mobile-menu" class="text-gray-500">
+                        <i class="fas fa-times text-2xl"></i>
+                    </button>
+                </div>
+                <nav class="space-y-4">
+                    <a href="#" class="block text-gray-700 hover:text-blue-600 font-medium">Find Jobs</a>
+                    <a href="#" class="block text-gray-700 hover:text-blue-600 font-medium">Companies</a>
+                    <a href="#" class="block text-gray-700 hover:text-blue-600 font-medium">Salaries</a>
+                    <a href="#" class="block text-gray-700 hover:text-blue-600 font-medium">Reviews</a>
+                    <div class="pt-4 border-t border-gray-200">
+                        <a href="#" class="block text-gray-700 hover:text-blue-600 mb-3">Sign In</a>
+                        <a href="#" class="block bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-md text-center">Post a Job</a>
+                    </div>
+                </nav>
+            </div>
+        </header>
+        <h2 class="cannon" >Login Form</h2>
+        <!--Here s the log in button -->
+        <button onclick="document.getElementById('loginModal').style.display='block'" style="width: auto">Login</button>
+        <div id="loginModal" class="modal">
+            <form class="modal-content animate" onsubmit="login(event)">
+            <div class="imgcontainer">
+                <span onclick="document.getElementById('loginModal').style.display='none'"class="close"title="Close Modal"
+                >&times;</span>
+                <img src="img_avatar2.png" alt="Avatar" class="avatar" />
+            </div>
+            <div class="container">
+                <label for="loginUname"><b>Username</b></label>
+                    <input type="text" placeholder="Enter Username" name="loginUname"required/>
+                    <label for="loginPsw"><b>Password</b></label>
+                    <input type="password" placeholder="Enter Password" name="loginPsw"required/>
+                    <button type="submit">Login</button>
+                <label>
+                <input type="checkbox" checked="checked" name="remember"/> Rememberme</label>
+            </div>
+            <div class="container" style="background-color: #f1f1f1">
+                <button type="button" onclick="document.getElementById('loginModal').style.display='none'" class="cancelbtn">Cancel</button>
+                <span class="psw">Forgot <a href="#">password?</a></span>
+            </div>
+            </form>
+        </div>
+        <h2>Register Form</h2>
+        <!--Heres the register button button -->
+        <button onclick="document.getElementById('registerModal').style.display='block'"style="width: auto">Register</button>
+        <div id="registerModal" class="modal">
+            <form class="modal-content animate" onsubmit="register(event)">
+            <div class="imgcontainer">
+                <span onclick="document.getElementById('registerModal').style.display='none'" class="close" title="Close Modal">&times;</span>
+                <img src="img_avatar2.png" alt="Avatar" class="avatar" />
+            </div>
+            <div class="container">
+                <label for="registerUname"><b>Username</b></label>
+                <input type="text" placeholder="Enter Username" name="registerUname" required/>
+                <label for="registerPsw"><b>Password</b></label>
+                <input type="password" placeholder="Enter Password" name="registerPsw" required/>
+                <button type="submit">Register</button>
+            </div>
+            <div class="container" style="background-color: #f1f1f1">
+                <button
+                type="button" onclick="document.getElementById('registerModal').style.display='none'" class="cancelbtn">Cancel
+                </button>
+            </div>
+            </form>
+        </div>
+        <script>
+            function login(event) {
+            event.preventDefault(); // Prevent form from submitting the traditional way
+            const form = event.target;
+            const formData = new FormData(form);
+            const data = {
+                username: formData.get("loginUname"),
+                password: formData.get("loginPsw"),
+            };
+            fetch("http://localhost:9999/login", {
+                method: "POST",
+                headers: {
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify(data),
+            })
+                .then((response) => {
+                if (response.ok) {
+                    window.location.href = "/Users/jonathan_dooley/Desktop/Business Website/home.html ";
+                } else {
+                    return response.text().then((text) => {
+                    throw new Error(text);
+                    });
+                }
+                })
+            .catch((error) => {
+                console.error("Login error:", error);
+                alert("Login failed: " + error.message);
+                });
+            }
+            function register(event) {
+            event.preventDefault(); // Prevent form from submitting the traditional way
+            const form = event.target;
+            const formData = new FormData(form);
+            const data = {
+                username: formData.get("registerUname"),
+                password: formData.get("registerPsw"),
+            };
+            fetch("http://localhost:9999/register", {
+                method: "POST",
+                headers: {
+                "Content-Type": "application/json",
+                },
+                body: JSON.stringify(data),
+            })
+                .then((response) => {
+                if (response.ok) {
+                    alert("Registration Successful!");
+                    document.getElementById("registerModal").style.display = "none";
+                } else {
+                    return response.text().then((text) => {
+                    throw new Error(text);
+                    });
+                }
+                })
+                .catch((error) => {
+                console.error("Registration error:", error);
+                alert("Registration failed: " + error.message);
+                });
+            }
+        // Get the modals
+            var loginModal = document.getElementById("loginModal");
+            var registerModal = document.getElementById("registerModal");
+        // When the user clicks anywhere outside of the modal, close it
+            window.onclick = function (event) {
+            if (event.target == loginModal) {
+                loginModal.style.display = "none";
+            }
+            if (event.target == registerModal) {
+                registerModal.style.display = "none";
+            }
+            };
+        </script>
+    </body>
+</html>
